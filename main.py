@@ -25,8 +25,13 @@ faster, so the indexed comprehension below is kept.
 
 import os
 
-INPUT_DIR = "/input"
-OUTPUT_DIR = "/output"
+# Where the graph lives and where the answer goes. In the grader's
+# container these are the /input and /output mounts; the process
+# driver (and grade-local) instead passes stand-in directories
+# through MAKEFUN_INPUT_DIR / MAKEFUN_OUTPUT_DIR, so honour the
+# environment first and fall back to the container paths.
+INPUT_DIR = os.environ.get("MAKEFUN_INPUT_DIR", "/input")
+OUTPUT_DIR = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
 
 
 def solve(in_path):
